@@ -42,9 +42,9 @@
   }
 
   /* 主标题 */
-  .hero { padding: 26px 18px 10px; }
+  .hero { padding: 20px 18px 8px; }
   .hero h1 {
-    font-size: 30px; line-height: 1.28;
+    font-size: 28px; line-height: 1.3;
     margin: 0 0 10px; font-weight: 900;
     letter-spacing: -.5px;
   }
@@ -278,9 +278,9 @@
 <div class="callbar">
   <div class="who">
     <b>有活直接打这个号</b>
-    白天黑夜都接
+    130 3677 3755
   </div>
-  <a class="btn-call" href="tel:13800000000">立即拨打</a>
+  <a class="btn-call" href="tel:13036773755">立即拨打</a>
 </div>
 
 <!-- 下单弹层 -->
@@ -346,7 +346,7 @@
           <div class="label">按小时</div>
           <div class="num">${m.hour}</div>
           <div class="unit">元 / 小时</div>
-          <div class="origin">市价 ${m.hourOrigin}</div>
+          <div class="origin">原价 ${m.hourOrigin}</div>
         </div>
         ${m.halfDay ? `<div class="price-row">
           <div class="label">半天</div>
@@ -357,7 +357,7 @@
           <div class="label">按天</div>
           <div class="num">${m.day}</div>
           <div class="unit">元 / 天</div>
-          <div class="origin">市价 ${m.dayOrigin}</div>
+          <div class="origin">原价 ${m.dayOrigin}</div>
         </div>
         <div class="desc">${m.desc}。一天按 8 小时算。</div>
         <button class="btn-book" data-id="${m.id}">就订这台</button>
@@ -517,7 +517,7 @@
   // 拨号按钮显示真实号码
   document.querySelector(".btn-call").setAttribute("href", "tel:" + TEL);
   document.querySelector(".callbar .who").innerHTML =
-    '<b>有活直接打这个号</b>' + TEL_SHOW + ' · 白天黑夜都接';
+    '<b>有活直接打这个号</b>' + TEL_SHOW;
 </script>
 </body>
 </html>
