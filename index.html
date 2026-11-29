@@ -292,8 +292,9 @@
       desc: "7.5 吨，拆老房、清渣、挖地基、挖鱼塘",
       hour: 145,
       hourOrigin: 150,
-      day: 1160,
-      dayOrigin: 1200
+      halfDay: 600,
+      day: 1150,
+      dayOrigin: 1160
     },
     {
       id: "215",
@@ -301,7 +302,7 @@
       desc: "21.5 吨，大土方、清场、破硬地、深挖",
       hour: 245,
       hourOrigin: 250,
-      day: 1960,
+      day: 1950,
       dayOrigin: 2000
     }
   ];
@@ -313,7 +314,7 @@
     card.innerHTML = `
       <div class="card-head">
         <div class="name">${m.name}</div>
-        <div class="tip">每档便宜 5 元</div>
+        <div class="tip">比市价便宜</div>
       </div>
       <div class="card-body">
         <div class="price-row">
@@ -322,6 +323,11 @@
           <div class="unit">元 / 小时</div>
           <div class="origin">市价 ${m.hourOrigin}</div>
         </div>
+        ${m.halfDay ? `<div class="price-row">
+          <div class="label">半天</div>
+          <div class="num">${m.halfDay}</div>
+          <div class="unit">元 / 半天</div>
+        </div>` : ""}
         <div class="price-row">
           <div class="label">按天</div>
           <div class="num">${m.day}</div>
