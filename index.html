@@ -9,244 +9,396 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="宁远挖机出租 · 当天到">
 <meta property="og:description" content="75 型 145 元/小时，215 型 245 元/小时。按天更划算，价格写明白，不中途加价。">
-<meta property="og:image" content="https://dawang323123-cmd.github.io/waji/img/75.jpg">
+<meta property="og:image" content="https://dawang323123-cmd.github.io/waji/img/215.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23FFC300'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' font-weight='bold' fill='%23111' font-family='sans-serif'%3E%E6%8C%96%3C/text%3E%3C/svg%3E">
 <style>
+  :root {
+    --y: #FFC300;
+    --y-lite: #FFF3C4;
+    --y-deep: #E5AC00;
+    --ink: #14140F;
+    --red: #D92B2B;
+    --green: #1E9463;
+    --paper: #FFFFFF;
+    --bg: #F1EFE8;
+    --muted: #6E6A61;
+    --line: #E4E0D5;
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #F5F5F2;
-    color: #111;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(20,20,15,.05) 1px, transparent 0) 0 0 / 20px 20px,
+      var(--bg);
+    color: var(--ink);
     font-size: 18px;
     line-height: 1.6;
-    padding-bottom: 96px;
+    padding-bottom: 100px;
     -webkit-font-smoothing: antialiased;
     max-width: 560px;
     margin: 0 auto;
   }
 
-  /* 顶部 */
+  /* ---------- 顶栏 ---------- */
   .topbar {
-    background: #FFC300;
-    padding: 14px 18px;
+    background: var(--y);
+    padding: 12px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 3px solid #111;
+    border-bottom: 3px solid var(--ink);
+    position: sticky; top: 0; z-index: 40;
   }
-  .topbar .brand { font-size: 20px; font-weight: 900; letter-spacing: .5px; }
+  .topbar .brand {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 19px; font-weight: 900; letter-spacing: .5px;
+  }
+  .topbar .logo {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--ink); color: var(--y);
+    font-size: 19px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex: none;
+  }
   .topbar .badge {
-    background: #111; color: #FFC300;
-    font-size: 14px; font-weight: 700;
-    padding: 4px 10px; border-radius: 99px;
+    background: var(--ink); color: var(--y);
+    font-size: 13px; font-weight: 800;
+    padding: 5px 11px; border-radius: 99px;
+    letter-spacing: .5px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .topbar .badge::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #4ADE9B;
   }
 
-  /* 主标题 */
-  .hero { padding: 20px 18px 8px; }
+  /* ---------- 主标题 ---------- */
+  .hero {
+    background: var(--paper);
+    padding: 24px 18px 20px;
+    border-bottom: 3px solid var(--ink);
+  }
   .hero h1 {
-    font-size: 28px; line-height: 1.3;
-    margin: 0 0 10px; font-weight: 900;
-    letter-spacing: -.5px;
+    font-size: 29px; line-height: 1.32;
+    margin: 0 0 12px; font-weight: 900;
+    letter-spacing: -.6px;
   }
   .hero h1 em {
     font-style: normal;
-    background: linear-gradient(transparent 62%, #FFC300 62%);
+    background: linear-gradient(180deg, transparent 56%, #FFDD5C 56%);
+    padding: 0 3px; margin: 0 -3px;
   }
   .hero p {
-    margin: 0; font-size: 17px; color: #555; font-weight: 500;
+    margin: 0; font-size: 16.5px; color: var(--muted); font-weight: 500;
   }
   .hero .facts {
-    display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 7px; margin-top: 16px;
   }
   .hero .facts span {
-    background: #fff; border: 2px solid #111;
-    border-radius: 8px; padding: 5px 11px;
-    font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    background: #FBFAF6; border: 2px solid var(--ink);
+    border-radius: 10px; padding: 7px 3px;
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+  }
+  .hero .facts span::before {
+    content: "✓"; color: var(--green); font-weight: 900; font-size: 14px;
   }
 
-  /* 型号卡片 */
-  .list { padding: 18px 14px 6px; }
+  /* ---------- 型号卡片 ---------- */
+  .sec-title {
+    display: flex; align-items: center; gap: 10px;
+    margin: 22px 18px 0;
+    font-size: 14px; font-weight: 800; color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .sec-title::after {
+    content: ""; flex: 1; height: 2px; background: var(--line);
+  }
+
+  .list { padding: 12px 14px 4px; }
   .card {
-    background: #fff;
-    border: 3px solid #111;
-    border-radius: 14px;
-    margin-bottom: 14px;
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    margin-bottom: 18px;
     overflow: hidden;
-    box-shadow: 0 4px 0 #111;
+    box-shadow: 0 5px 0 var(--ink);
   }
   .card-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 16px;
-    background: #FFC300;
-    border-bottom: 3px solid #111;
+    padding: 13px 16px 12px;
+    background: var(--y);
+    border-bottom: 2.5px solid var(--ink);
   }
-  .card-head .name { font-size: 24px; font-weight: 900; }
+  .card-head .name {
+    font-size: 23px; font-weight: 900; letter-spacing: -.4px;
+    line-height: 1.2;
+  }
+  .card-head .name small {
+    display: block; font-size: 12.5px; font-weight: 700;
+    color: #6B5200; letter-spacing: .5px; margin-top: 2px;
+  }
   .card-head .tip {
-    font-size: 14px; font-weight: 800;
-    background: #D92B2B; color: #fff;
-    padding: 4px 9px; border-radius: 6px;
+    font-size: 13px; font-weight: 800;
+    background: var(--red); color: #fff;
+    padding: 5px 10px; border-radius: 7px;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
   }
+
+  .card-media { position: relative; border-bottom: 2.5px solid var(--ink); }
   .card-img {
     display: block; width: 100%; height: auto;
-    max-height: 280px;
+    max-height: 340px;
     object-fit: cover;
-    border-bottom: 3px solid #111;
-    background: #ddd;
+    background: #DEDAD0;
   }
-  .card-body { padding: 14px 16px 16px; }
+  .card-media .tag {
+    position: absolute; left: 10px; bottom: 10px;
+    background: rgba(20,20,15,.82); color: #fff;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .5px;
+    padding: 4px 10px; border-radius: 7px;
+    backdrop-filter: blur(2px);
+  }
+
+  .card-body { padding: 8px 16px 16px; }
+
   .price-row {
-    display: flex; align-items: baseline; gap: 8px;
-    padding: 6px 0;
-    flex-wrap: wrap;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
   }
   .price-row .label {
-    font-size: 16px; color: #666; min-width: 76px; font-weight: 600;
+    font-size: 15.5px; color: var(--muted); font-weight: 700;
+    min-width: 58px;
   }
+  .price-row .right {
+    flex: 1; display: flex; align-items: baseline;
+    justify-content: space-between; gap: 6px;
+  }
+  .price-row .main { display: flex; align-items: baseline; gap: 7px; }
   .price-row .num {
-    font-size: 30px; font-weight: 900; color: #D92B2B;
-    letter-spacing: -1px;
+    font-size: 31px; font-weight: 900; color: var(--red);
+    letter-spacing: -.8px; line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
-  .price-row .unit { font-size: 16px; color: #666; font-weight: 600; }
+  .price-row .unit { font-size: 15px; color: var(--muted); font-weight: 600; }
   .price-row .origin {
-    font-size: 16px; color: #8a8a8a; font-weight: 600;
-    text-decoration: line-through; text-decoration-thickness: 2px;
+    font-size: 14px; color: #9A958B; font-weight: 600;
+    text-decoration: line-through; text-decoration-thickness: 1.5px;
   }
+  .price-row.best {
+    background: var(--y-lite);
+    margin: 0 -16px; padding: 11px 16px;
+    border-bottom: none;
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+  }
+  .price-row.best .label { color: #7A5B00; }
+  .price-row.best .flag {
+    font-size: 11.5px; font-weight: 800;
+    background: var(--y-deep); color: #3D2C00;
+    padding: 2px 7px; border-radius: 5px;
+    margin-left: 6px; vertical-align: 2px;
+    white-space: nowrap;
+  }
+  .price-row:last-of-type { border-bottom: none; }
+
   .card-body .desc {
-    font-size: 15px; color: #666; margin: 6px 0 12px;
+    display: flex; gap: 8px;
+    font-size: 14.5px; color: var(--muted); line-height: 1.55;
+    margin: 12px 0 14px;
   }
+  .card-body .desc::before {
+    content: "作"; flex: none;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--ink); color: var(--y);
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+
   .btn-book {
-    display: block; width: 100%;
-    background: #111; color: #FFC300;
-    border: none; border-radius: 10px;
-    font-size: 21px; font-weight: 900;
-    padding: 16px; min-height: 58px;
-    cursor: pointer;
-    font-family: inherit;
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; width: 100%;
+    background: var(--ink); color: var(--y);
+    border: none; border-radius: 12px;
+    padding: 13px 16px; min-height: 62px;
+    cursor: pointer; font-family: inherit;
+    box-shadow: 0 3px 0 rgba(0,0,0,.35);
   }
-  .btn-book:active { transform: translateY(2px); }
+  .btn-book .t { font-size: 20px; font-weight: 900; letter-spacing: .5px; }
+  .btn-book .s {
+    font-size: 13px; font-weight: 600; color: #C9C4B8;
+    border-left: 1px solid #4A463C; padding-left: 10px;
+  }
+  .btn-book:active { transform: translateY(3px); box-shadow: none; }
 
-  /* 说明区 */
+  /* ---------- 说明区 ---------- */
   .note {
-    margin: 6px 14px 20px;
-    background: #fff;
-    border: 3px solid #111;
-    border-radius: 14px;
-    padding: 14px 16px;
+    margin: 6px 14px 22px;
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 4px 16px 14px;
+    box-shadow: 0 5px 0 var(--ink);
   }
-  .note h3 { margin: 0 0 8px; font-size: 19px; font-weight: 900; }
-  .note ul { margin: 0; padding-left: 20px; }
-  .note li { font-size: 16px; margin-bottom: 5px; color: #333; }
+  .note h3 {
+    margin: 14px 0 4px; font-size: 19px; font-weight: 900;
+    letter-spacing: -.3px;
+  }
+  .note .hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+  .note ol { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .note li {
+    counter-increment: n;
+    display: flex; gap: 10px;
+    font-size: 15.5px; line-height: 1.55; color: #33302A;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .note li:last-child { border-bottom: none; }
+  .note li::before {
+    content: counter(n);
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--y); color: var(--ink);
+    font-size: 12.5px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .note .area {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 12px; padding: 11px 12px;
+    background: #FBFAF6; border: 2px dashed var(--ink);
+    border-radius: 10px;
+    font-size: 15px; font-weight: 700;
+  }
+  .note .area b { color: var(--red); }
 
-  /* 底部固定拨号 */
+  /* ---------- 底部固定拨号 ---------- */
   .callbar {
     position: fixed; left: 0; right: 0; bottom: 0;
-    background: #fff;
-    border-top: 3px solid #111;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(8px);
+    border-top: 3px solid var(--ink);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    display: flex; gap: 10px; align-items: center;
+    display: flex; gap: 12px; align-items: center;
     z-index: 50;
+    max-width: 560px; margin: 0 auto;
+    box-shadow: 0 -8px 24px rgba(0,0,0,.08);
   }
-  .callbar .who { font-size: 14px; color: #666; line-height: 1.3; flex: 1; }
-  .callbar .who b { display: block; font-size: 17px; color: #111; }
+  .callbar .who { font-size: 13.5px; color: var(--muted); line-height: 1.35; flex: 1; }
+  .callbar .who b { display: block; font-size: 15px; color: var(--ink); margin-bottom: 1px; }
+  .callbar .who span {
+    font-size: 16px; font-weight: 800; color: var(--ink);
+    letter-spacing: .8px; font-variant-numeric: tabular-nums;
+  }
   .btn-call {
-    background: #D92B2B; color: #fff;
-    border: none; border-radius: 12px;
-    font-size: 22px; font-weight: 900;
-    padding: 14px 22px; min-height: 60px;
-    min-width: 150px;
-    cursor: pointer;
-    font-family: inherit;
+    background: var(--red); color: #fff;
+    border: none; border-radius: 13px;
+    font-size: 21px; font-weight: 900;
+    padding: 13px 22px; min-height: 58px;
+    min-width: 148px;
+    cursor: pointer; font-family: inherit;
     text-decoration: none;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 0 #8E1616;
+    letter-spacing: .5px;
   }
-  .btn-call:active { transform: translateY(2px); }
+  .btn-call:active { transform: translateY(4px); box-shadow: none; }
 
-  /* 下单弹层 */
+  /* ---------- 下单弹层 ---------- */
   .mask {
     position: fixed; inset: 0;
-    background: rgba(0,0,0,.55);
+    background: rgba(10,10,8,.6);
     display: none;
     z-index: 100;
     align-items: flex-end;
   }
   .mask.show { display: flex; }
   .sheet {
-    background: #fff;
+    background: var(--paper);
     width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
     max-height: 92vh;
     overflow-y: auto;
-    border-radius: 18px 18px 0 0;
-    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    border-top: 3px solid var(--ink);
+    padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
   }
   .sheet h2 {
-    margin: 0 0 4px; font-size: 24px; font-weight: 900;
+    margin: 0 0 3px; font-size: 24px; font-weight: 900; letter-spacing: -.4px;
   }
-  .sheet .sub { font-size: 15px; color: #777; margin-bottom: 16px; }
+  .sheet .sub { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
 
   .field { margin-bottom: 14px; }
   .field label {
-    display: block; font-size: 16px; font-weight: 700; margin-bottom: 6px;
+    display: block; font-size: 15.5px; font-weight: 800; margin-bottom: 7px;
   }
-  .field label i { color: #D92B2B; font-style: normal; }
+  .field label i { color: var(--red); font-style: normal; }
   .field input, .field select, .field textarea {
     width: 100%;
-    border: 2px solid #111;
-    border-radius: 10px;
+    border: 2px solid #C9C4B8;
+    border-radius: 11px;
     padding: 13px 12px;
     font-size: 18px;
     font-family: inherit;
-    background: #fff;
-    color: #111;
+    background: #FDFCF9;
+    color: var(--ink);
     outline: none;
+    transition: border-color .15s, background .15s;
   }
   .field textarea { min-height: 76px; resize: vertical; }
   .field input:focus, .field select:focus, .field textarea:focus {
-    border-color: #D92B2B;
+    border-color: var(--ink); background: #fff;
   }
   .row2 { display: flex; gap: 10px; }
   .row2 > * { flex: 1; }
 
   .sheet .actions { display: flex; gap: 10px; margin-top: 20px; }
   .btn-ghost {
-    flex: 1; background: #fff; color: #111;
-    border: 2px solid #111; border-radius: 12px;
-    font-size: 18px; font-weight: 800; padding: 15px;
+    flex: 1; background: #fff; color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 12px;
+    font-size: 17px; font-weight: 800; padding: 15px;
     font-family: inherit; cursor: pointer;
   }
   .btn-submit {
-    flex: 2; background: #D92B2B; color: #fff;
+    flex: 2; background: var(--red); color: #fff;
     border: none; border-radius: 12px;
-    font-size: 20px; font-weight: 900; padding: 15px;
+    font-size: 19px; font-weight: 900; padding: 15px;
     font-family: inherit; cursor: pointer;
+    box-shadow: 0 4px 0 #8E1616;
   }
-  .btn-submit:active { transform: translateY(2px); }
-  .btn-submit:disabled { opacity: .55; transform: none; }
+  .btn-submit:active { transform: translateY(4px); box-shadow: none; }
+  .btn-submit:disabled { opacity: .55; transform: none; box-shadow: none; }
 
-  /* 成功提示 */
-  .done {
-    text-align: center; padding: 24px 10px;
-  }
+  /* ---------- 结果页 ---------- */
+  .done { text-align: center; padding: 22px 10px 10px; }
   .done .icon {
-    width: 74px; height: 74px; border-radius: 50%;
-    background: #22A06B; color: #fff;
-    font-size: 42px; line-height: 74px;
-    margin: 0 auto 14px; font-weight: 700;
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--green); color: #fff;
+    font-size: 38px; line-height: 72px;
+    margin: 0 auto 16px; font-weight: 700;
   }
-  .done h3 { margin: 0 0 8px; font-size: 24px; font-weight: 900; }
-  .done p { margin: 0 0 18px; font-size: 16px; color: #666; }
+  .done h3 { margin: 0 0 8px; font-size: 23px; font-weight: 900; }
+  .done p { margin: 0 0 20px; font-size: 16px; color: var(--muted); line-height: 1.6; }
   .done .big-call {
     display: block; width: 100%;
-    background: #D92B2B; color: #fff;
+    background: var(--red); color: #fff;
     border: none; border-radius: 12px;
-    font-size: 22px; font-weight: 900;
+    font-size: 21px; font-weight: 900;
     padding: 17px; text-decoration: none;
     font-family: inherit; cursor: pointer;
+    box-shadow: 0 4px 0 #8E1616;
   }
+  .done .big-call:active { transform: translateY(4px); box-shadow: none; }
   .done .again {
-    display: block; margin-top: 12px;
+    display: block; margin: 16px auto 0;
     background: none; border: none;
-    font-size: 16px; color: #777;
+    font-size: 15px; color: #8A857B;
     text-decoration: underline; cursor: pointer;
     font-family: inherit;
   }
@@ -255,7 +407,7 @@
 <body>
 
 <div class="topbar">
-  <div class="brand">宁远挖机出租</div>
+  <div class="brand"><span class="logo">挖</span>宁远挖机出租</div>
   <div class="badge">当天到</div>
 </div>
 
@@ -269,24 +421,27 @@
   </div>
 </div>
 
+<div class="sec-title">两台机子 现在就能上</div>
 <div class="list" id="list"></div>
 
 <div class="note">
   <h3>说几句明白话</h3>
-  <ul>
+  <p class="hint">价钱怎么算，一次讲清楚，免得起争执。</p>
+  <ol>
     <li>按天算的，一天按 8 小时。</li>
     <li>不到 4 小时，按半天算。</li>
     <li>干满 4 小时、不到 8 小时，按一整天算。</li>
     <li>偏远山区，拖车费按实际路程和工程量另算，打电话时讲清楚。</li>
     <li>油钱我们出，不需要你准备柴油。</li>
     <li>活儿要是有变，提前一天说，不收任何费用。</li>
-  </ul>
+  </ol>
+  <div class="area">服务范围：<b>宁远全县</b>，县城周边当天能到</div>
 </div>
 
 <div class="callbar">
   <div class="who">
     <b>有活直接打这个号</b>
-    130 3677 3755
+    <span>130 3677 3755</span>
   </div>
   <a class="btn-call" href="tel:13036773755">立即拨打</a>
 </div>
@@ -321,8 +476,9 @@
     {
       id: "75",
       name: "75 型中挖",
+      sub: "7.5 吨 · 村里活最常用",
       img: "img/75.jpg",
-      desc: "7.5 吨，拆老房、清渣、挖地基、挖鱼塘",
+      desc: "拆老房、清渣、挖地基、挖鱼塘",
       hour: 145,
       hourOrigin: 160,
       halfDay: 600,
@@ -332,8 +488,9 @@
     {
       id: "215",
       name: "215 型大挖",
+      sub: "21.5 吨 · 大场面靠它",
       img: "img/215.jpg",
-      desc: "21.5 吨，大土方、清场、破硬地、深挖",
+      desc: "大土方、清场、破硬地、深挖",
       hour: 245,
       hourOrigin: 260,
       halfDay: 1000,
@@ -348,30 +505,48 @@
     card.className = "card";
     card.innerHTML = `
       <div class="card-head">
-        <div class="name">${m.name}</div>
+        <div class="name">${m.name}<small>${m.sub || ""}</small></div>
         <div class="tip">比市价便宜</div>
       </div>
-      ${m.img ? `<img class="card-img" src="${m.img}" alt="${m.name} 实机照片">` : ""}
+      ${m.img ? `<div class="card-media">
+        <img class="card-img" src="${m.img}" alt="${m.name} 实机照片">
+        <div class="tag">实机实拍</div>
+      </div>` : ""}
       <div class="card-body">
         <div class="price-row">
           <div class="label">按小时</div>
-          <div class="num">${m.hour}</div>
-          <div class="unit">元 / 小时</div>
-          <div class="origin">原价 ${m.hourOrigin}</div>
+          <div class="right">
+            <div class="main">
+              <div class="num">${m.hour}</div>
+              <div class="unit">元 / 小时</div>
+            </div>
+            <div class="origin">原价 ${m.hourOrigin}</div>
+          </div>
         </div>
         ${m.halfDay ? `<div class="price-row">
           <div class="label">半天</div>
-          <div class="num">${m.halfDay}</div>
-          <div class="unit">元 / 半天</div>
+          <div class="right">
+            <div class="main">
+              <div class="num">${m.halfDay}</div>
+              <div class="unit">元 / 半天</div>
+            </div>
+          </div>
         </div>` : ""}
-        <div class="price-row">
-          <div class="label">按天</div>
-          <div class="num">${m.day}</div>
-          <div class="unit">元 / 天</div>
-          <div class="origin">原价 ${m.dayOrigin}</div>
+        <div class="price-row best">
+          <div class="label">按天<span class="flag">最划算</span></div>
+          <div class="right">
+            <div class="main">
+              <div class="num">${m.day}</div>
+              <div class="unit">元 / 天</div>
+            </div>
+            <div class="origin">原价 ${m.dayOrigin}</div>
+          </div>
         </div>
         <div class="desc">${m.desc}。一天按 8 小时算。</div>
-        <button class="btn-book" data-id="${m.id}">就订这台</button>
+        <button class="btn-book" data-id="${m.id}">
+          <span class="t">就订这台</span>
+          <span class="s">先谈价，不急着定</span>
+        </button>
       </div>
     `;
     listEl.appendChild(card);
@@ -527,8 +702,7 @@
 
   // 拨号按钮显示真实号码
   document.querySelector(".btn-call").setAttribute("href", "tel:" + TEL);
-  document.querySelector(".callbar .who").innerHTML =
-    '<b>有活直接打这个号</b>' + TEL_SHOW;
+  document.querySelector(".callbar .who span").textContent = TEL_SHOW;
 </script>
 </body>
 </html>
