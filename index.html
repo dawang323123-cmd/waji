@@ -283,6 +283,7 @@
   // ====== 改这里 ======
   const TEL = "13036773755";          // 改成你的手机号
   const TEL_SHOW = "130 3677 3755";   // 页面上显示的样子
+  const ACCESS_KEY = "01c3bdc8-b98e-4710-92ff-4fa13f355c00";  // 订单接收密钥
   // ====================
 
   const MACHINES = [
@@ -407,7 +408,7 @@
     if (e.target === mask) closeSheet();
   });
 
-  function submitOrder(machine) {
+  async function submitOrder(machine) {
     const name = document.getElementById("f_name").value.trim();
     const phone = document.getElementById("f_phone").value.trim();
     const addr = document.getElementById("f_addr").value.trim();
@@ -425,21 +426,61 @@
       at: new Date().toLocaleString("zh-CN")
     };
 
+    // 本机也留一份，断网时好歹有个记录
     try {
       const all = JSON.parse(localStorage.getItem("wj_orders") || "[]");
       all.push(order);
       localStorage.setItem("wj_orders", JSON.stringify(all));
     } catch (e) {}
 
-    sheet.innerHTML = `
-      <div class="done">
-        <div class="icon">✓</div>
-        <h3>记下了</h3>
-        <p>${order.name}师傅，${order.addr}<br>${order.machine} · ${order.dur}</p>
-        <a class="big-call" href="tel:${TEL}">现在打过去确认</a>
-        <button class="again" id="btn_again">再订一台</button>
-      </div>
-    `;
+    const subBtn = document.getElementById("btn_submit");
+    if (subBtn) { subBtn.disabled = true; subBtn.textContent = "正在发…"; }
+
+    let ok = false;
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: "挖机订单｜" + order.machine + "｜" + order.name,
+          from_name: "宁远挖机出租",
+          机型号: order.machine,
+          姓名: order.name,
+          电话: order.phone,
+          位置: order.addr,
+          用哪天: order.date || "没填",
+          用多久: order.dur,
+          干什么活: order.note || "没填",
+          提交时间: order.at,
+          botcheck: false
+        })
+      });
+      const data = await res.json();
+      ok = !!(data && data.success);
+    } catch (e) { ok = false; }
+
+    if (ok) {
+      sheet.innerHTML = `
+        <div class="done">
+          <div class="icon">✓</div>
+          <h3>单子收到了</h3>
+          <p>${order.name}师傅，${order.addr}<br>${order.machine} · ${order.dur}</p>
+          <a class="big-call" href="tel:${TEL}">再打个电话更稳</a>
+          <button class="again" id="btn_again">再订一台</button>
+        </div>
+      `;
+    } else {
+      sheet.innerHTML = `
+        <div class="done">
+          <div class="icon" style="background:#D92B2B">!</div>
+          <h3>没发出去</h3>
+          <p>网不好，单子没送到。<br>你直接打个电话，一句话就订好了。</p>
+          <a class="big-call" href="tel:${TEL}">现在打过去</a>
+          <button class="again" id="btn_again">再试一次</button>
+        </div>
+      `;
+    }
     document.getElementById("btn_again").onclick = closeSheet;
   }
 
